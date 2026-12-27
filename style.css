@@ -1,0 +1,69 @@
+@font-face { font-family: "Courier Prime"; font-weight: 400; src: url(fonts/courier-prime-400.woff2); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url(fonts/courier-prime-700.woff2); font-display: swap; }
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* --acc1/--acc2: the app's two accents, always readable as text on the page */
+:root { color-scheme: light; --acc1: var(--deep1); --acc2: var(--deep2); }
+:root[data-theme="dark"] { color-scheme: dark; --acc1: var(--fill1); --acc2: var(--fill2); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100dvh; line-height: 1.45; -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+img, svg { display: block; flex: none; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+a, button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--acc2); outline-offset: 3px; }
+h1, h2 { text-wrap: balance; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #121212; color: #fff; border: 1px solid #555; border-radius: 99px; padding: 10px 18px; font-size: 16px;
+  opacity: 0; pointer-events: none; transition: opacity .15s ease-out; z-index: 9;
+}
+.toast.on { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .press { transition: transform .12s ease-out; }
+  .press:active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* B: an airmail letter. The stripes and stamp come from the app's colours and icon. */
+:root { --desk: color-mix(in srgb, var(--fill1) 45%, #fff); --paper: #fff; --text: #22282b; --soft: #59636a; --rule: #cfd6d8; --s1: var(--deep1); --s2: var(--deep2); }
+:root[data-theme="dark"] { --desk: #0c1013; --paper: #182025; --text: #eef2f3; --soft: #adb9be; --rule: #37444b; --s1: var(--fill1); --s2: var(--fill2); }
+body { background: var(--desk); color: var(--text); font: 17px/1.5 "Courier Prime", "Courier New", monospace; padding: 12px; }
+.env { max-width: 680px; margin: auto; padding: 10px; border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, var(--s1) 0 16px, var(--paper) 16px 28px, var(--s2) 28px 44px, var(--paper) 44px 56px); }
+.paper { background: var(--paper); padding: 20px 18px 28px; border-radius: 2px; }
+header { display: flex; justify-content: space-between; gap: 12px; }
+header dl { line-height: 1.35; }
+header dt { color: var(--soft); font-size: 15px; }
+header dd { font-weight: 700; margin-bottom: 8px; }
+.stampbox { position: relative; flex: none; width: 104px; height: 104px; }
+.stamp { width: 92px; height: 92px; margin-left: auto; padding: 9px; background: color-mix(in srgb, var(--fill2) 40%, #fff);
+  --p: radial-gradient(circle 4px at 50% 50%, #0000 98%, #000) -5.75px -5.75px / 11.5px 11.5px;
+  -webkit-mask: var(--p), linear-gradient(#000 0 0) center / calc(100% - 11px) calc(100% - 11px) no-repeat;
+  mask: var(--p), linear-gradient(#000 0 0) center / calc(100% - 11px) calc(100% - 11px) no-repeat; }
+.stamp img { width: 100%; border-radius: 18%; }
+.mark { position: absolute; right: 64px; bottom: -12px; min-width: 66px; padding: 0 5px; height: 66px; border: 2px solid var(--acc2); border-radius: 50%; display: grid; place-content: center; text-align: center;
+  font-size: 13px; line-height: 1.15; font-weight: 700; color: var(--acc2); background: var(--paper); transform: rotate(-12deg); }
+h1 { font-size: 28px; line-height: 1.15; margin: 14px 0 12px; }
+.body p + p { margin-top: 12px; }
+.sign { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; }
+.sign img { width: 48px; height: 48px; border-radius: 50%; }
+.sign small { display: block; color: var(--soft); font-size: 15px; }
+.give { display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 16px; padding: 8px 20px; border-radius: 4px; background: var(--s1); color: var(--paper); font-weight: 700; font-size: 19px; text-decoration: none; }
+.under { color: var(--soft); font-size: 15px; margin-top: 8px; }
+.ps { margin-top: 26px; padding-top: 20px; border-top: 2px dashed var(--rule); }
+.ps h2 { font-size: 17px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 2px; }
+.links :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 700; color: var(--acc1); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.apps { margin-top: 6px; }
+.apps a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 0; text-decoration: none; line-height: 1.25; }
+.apps img { width: 40px; height: 40px; object-fit: contain; border-radius: 9px; }
+.apps b { color: var(--acc1); text-decoration: underline; text-underline-offset: 4px; }
+.apps small { display: block; font-size: 15px; color: var(--soft); }
+@media (min-width: 720px) {
+  body { padding: 48px 24px; font-size: 18px; }
+  .env { padding: 14px; } .paper { padding: 44px 56px 52px; }
+  h1 { font-size: 38px; } .give { width: fit-content; padding-inline: 36px; }
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+}

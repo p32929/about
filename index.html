@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About my apps</title>
+<meta name="description" content="A short letter from Fayaz Bin Salam about each app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About my apps">
+<meta property="og:description" content="A short letter from Fayaz Bin Salam about each app.">
+<meta property="og:url" content="https://p32929.github.io/about/">
+<meta property="og:image" content="https://p32929.github.io/about/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/fayaz.webp">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script src="page.js"></script>
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+
+<template id="letter">
+<main class="env"><article class="paper">
+  <header>
+    <dl><dt>From</dt><dd data-t="maker.name"></dd><dt>To</dt><dd>You</dd></dl>
+    <div class="stampbox"><div class="stamp"><img data-s="app.icon" alt=""></div><p class="mark" data-if="app.version">Version<br><span data-t="app.version"></span></p></div>
+  </header>
+  <h1>About <span data-t="app.name"></span></h1>
+  <div class="body">
+    <p>Hi, I'm <span data-t="maker.first"></span>. <span data-t="app.note"></span></p>
+    <p><span data-t="app.free"></span> <span data-if="donate">If you like it and want to support my work, you can buy me a coffee.</span></p>
+  </div>
+  <a class="give press" data-if="donate" data-h="maker.donate">Buy me a coffee</a>
+  <p class="under" data-if="donate">One coffee is <span data-t="maker.coffeePrice"></span>, on buymeacoffee.com</p>
+  <div class="sign"><img data-s="maker.photo" alt=""><p>Thank you for reading,<br><b data-t="maker.first"></b> <small style="display:inline">(people call me <span data-t="maker.nick"></span>)</small></p></div>
+
+  <section class="ps">
+    <h2>P.S. Know someone who would like it?</h2>
+    <div class="links"><button type="button" data-share>Share the app</button><a data-if="app.get" data-h="app.get">Get the app</a><a data-if="app.source" data-h="app.source">Source code</a></div>
+    <p class="under">Runs on: <span data-t="app.runs"></span></p>
+  </section>
+  <section class="ps">
+    <h2>P.P.S. Found a bug, or want to say hello?</h2>
+    <ul class="links"><li><a data-h="app.bug">Report a bug</a></li><template data-each="contacts"><li><a data-h="it.url" data-t="it.name"></a></li></template></ul>
+  </section>
+  <section class="ps">
+    <h2>P.P.P.S. I make other apps too</h2>
+    <ul class="apps"><template data-each="apps"><li><a data-h="it.url"><img data-s="it.icon" alt=""><span><b data-t="it.name"></b><small data-t="it.line"></small></span></a></li></template></ul>
+    <div class="links"><a data-h="allApps">See all my apps</a></div>
+  </section>
+</article></main>
+</template>
+
+<template id="list">
+<main class="env"><article class="paper">
+  <header>
+    <dl><dt>From</dt><dd data-t="maker.name"></dd><dt>To</dt><dd>You</dd></dl>
+    <div class="stampbox"><div class="stamp"><img data-s="maker.photo" alt=""></div></div>
+  </header>
+  <h1>About my apps</h1>
+  <p>Hi, I'm <span data-t="maker.first"></span>. These are the apps I make. Pick one to read about it.</p>
+  <ul class="apps"><template data-each="apps"><li><a data-h="it.url"><img data-s="it.icon" alt=""><span><b data-t="it.name"></b><small data-t="it.line"></small></span></a></li></template></ul>
+  <section class="ps">
+    <h2>P.S. Want to say hello?</h2>
+    <ul class="links"><template data-each="contacts"><li><a data-h="it.url" data-t="it.name"></a></li></template></ul>
+  </section>
+</article></main>
+</template>
+</body>
+</html>
